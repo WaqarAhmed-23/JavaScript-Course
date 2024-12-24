@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        const myfunc = () => {
+            const x = document.getElementsByClassName("para");
+            // var child  = x.firstElementChild.style.color="blue";
+
+            alert("in");
+            console.log(x);
+            for (let i in x) {
+                console.log(x[i]);
+                console.log(i);
+                x[i].querySelector("p").style.backgroundColor = "Green";
+                x[i].querySelector("p").style.color = "white";
+            }
+
+        }
+    </script>
+</head>
+
+<body>
+    <div class="className-1"></div>
+    <div class="para">
+        <p style="background-color: red; color: white;">p before div</p>
+    </div>
+    <div class="para">
+        <p style="background-color: olivedrab; color: white;">@nd Div div</p>
+    </div>
+    <button onclick=myfunc()>Click me</button>
+    <div class="className-3">
+        <p>I am child element :)</p>
+    </div>
+</body>
+
+</html>

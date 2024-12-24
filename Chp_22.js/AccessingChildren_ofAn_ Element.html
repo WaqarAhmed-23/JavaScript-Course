@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessing Children of an Element</title>
+    <script>
+        let a = document.body;
+        console.log("Before body tag script: ", a);
+    </script>
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            padding: 2rem;
+        }
+
+        .text {
+            background-color: rgba(0, 0, 0, 1);
+            color: white;
+            text-align: center;
+            height: 3rem;
+            padding: 2.6rem 2rem 2rem 2rem;
+            font-size: 2rem;
+            font-weight: bold;
+            text-transform: capitalize;
+            transition: 1.5s;
+        }
+
+        .text:hover {
+            height: 12rem;
+            padding: 10rem 2rem 2rem 2rem;
+            font-size: 4rem;
+            border: 0.25rem solid rgba(28, 28, 28, 1);
+            outline: 2px solid red;
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        // ******** Accessing Children of an Element ********
+
+        let b = document.body;
+        console.log("after body tag script: ", b);
+        console.log("Document.title returns a: ", typeof (document.title));
+        console.log("Document.body or other element inside the body returns a: ", typeof (document.body));
+        // Note: All the nested element are also called as descendent nodes;
+
+        // ******** FirstChild, LastChild & ChildNodes ********
+        // FirstChild:
+        console.log("FirstChild of a element is: ", document.body.firstChild);
+
+        // LastChild:
+        console.log("LastChild of a element is: ", document.body.lastChild);
+
+        // ChildNodes:
+        // Note: ChildNodes looks like an array but it's not an array, we can convert it to te array;
+        console.log("ChildNodes of an element is : ", document.body.childNodes);
+        let arr = document.body.childNodes;
+        console.log("All the ChildNodes: ", arr);
+        console.log("Before converting to the array: ", typeof (arr));
+        arr = Array.from(document.body.childNodes);
+        console.log("After converting to the array: ", typeof (arr));
+        console.log("Actual array: ", arr);
+    </script>
+    <div class="text">
+        we have all elements & nodes!
+    </div>
+</body>
+
+</html>

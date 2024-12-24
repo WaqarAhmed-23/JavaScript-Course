@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Download Blob URL Video</title>
+</head>
+<body>
+<video id="video" src="https://shrdsk.me/1eb016e0-43b7-49e9-aaee-ac3019dd92a0"></video>
+<script>
+document.getElementById('video').onclick = function() {
+  var xhr = new XMLHttpRequest();
+  xhr.open('GET', 'https://shrdsk.me/1eb016e0-43b7-49e9-aaee-ac3019dd92a0');
+  xhr.responseType = 'arraybuffer';
+  xhr.onload = function() {
+    var blob = new Blob([xhr.response]);
+    var url = window.URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'video.mp4';
+    document.body.appendChild(a);
+    a.click();
+  };
+  xhr.send();
+};
+</script>
+</body>
+</html>

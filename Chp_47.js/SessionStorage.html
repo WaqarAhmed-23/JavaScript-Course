@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS SessionStorage</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            width: 100%;
+        }
+
+        body {
+            background-color: #ffffff;
+        }
+
+        .mainContain {
+            padding: 2rem;
+            display: flex;
+            justify-self: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .box-1,
+        .box-2,
+        .box-3,
+        .box-4 {
+            margin: 1rem auto;
+            display: inline-block;
+        }
+
+        .box-1 button,
+        .box-2 button,
+        .box-3 button,
+        .box-4 button {
+            text-align: center;
+            font-family: Verdana;
+            background-color: rgba(3, 238, 255, 1);
+            border: inherit;
+            padding: 1rem;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        .box-1 button:hover,
+        .box-2 button:hover,
+        .box-3 button:hover,
+        .box-4 button:hover {
+            box-shadow: 1px 1px 12px rgba(0, 0, 25, 1);
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        // ******** Session Storage ********
+        /* Note: The javascript sessionStorage object is a property of the window object that all modern browsers have. The protocol, hostname, and port of the page are linked to any information in sessionStorage. Each window has its session storage. The javascript sessionStorage is a procedure that aids in maintaining data on the user in a reliable way.;
+        */
+        // Note: The Session exist only within the current tab another tab with the same URL have a different SessionStorage & the data of a SessionStorage survives on page refresh but not at closing n opening the tab;
+
+        // Set SessionStorage;
+        const setSessionStorage = () => {
+            //Note: Both key and value must be string;
+            let setKey = prompt("Enter a key for localStorage: ");
+            let setValue = prompt("Enter a value for localStorage: ");
+            sessionStorage.setItem(setKey, setValue);
+            // .getItem("key"): This wil return the value of a key;
+            console.log("sessionStorage.getItem of setKey: ", sessionStorage.getItem(setKey));
+        }
+        // Remove Item from SessionStorage;
+        const deleteSessionStorage = () => {
+            if (sessionStorage.Name === "Waqar") {
+                // It will remove the key from the SessionStorage object; 
+                sessionStorage.removeItem("Name");
+            }
+            if (sessionStorage.null === null) {
+                sessionStorage.removeItem(null);
+                alert("Null values also deleted successfully!");
+            }
+            console.log("SessionStorage after deleting the key: ", sessionStorage.getItem("Password"));
+        }
+        // Clear LocalStorage;
+        const clearSessionStorage = () => {
+            sessionStorage.clear();
+        }
+        const accessSessionStorageIndex = () => {
+            while (true) {
+                let num = prompt("Enter index number that you want to access: ");
+                console.log(`The key of index number ${num} is ${sessionStorage.key(num)}`);
+                if (sessionStorage.key(num) === null || sessionStorage.key(num) === undefined || sessionStorage.key(null) === null) {
+                    break;
+                }
+            }
+        }
+
+        // ******** Storage Event ********
+        // Note: When the data gets update in Local or Session Storage, Storage event triggers with it's properties;
+        window.onstorage = (e) =>{
+            alert("Storage value Changed!");
+            console.log("StorageEvent Properties: ", e);
+        }
+    </script>
+    <div class="mainContain">
+        <div class="box-1">
+            <button onclick="setSessionStorage()">Set SessionStorage</button>
+        </div>
+        <div class="box-2">
+            <button onclick="deleteSessionStorage()">Delete SessionStorage</button>
+        </div>
+        <div class="box-3">
+            <button onclick="clearSessionStorage()">Clear SessionStorage</button>
+        </div>
+        <div class="box-4">
+            <button onclick="accessSessionStorageIndex()">Access SessionStorage Using Index</button>
+        </div>
+    </div>
+</body>
+
+</html>

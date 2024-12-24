@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fetch API</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            width: 100%;
+        }
+
+        .mainContain {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            background-color: bisque;
+        }
+
+        .box-1,
+        .box-2 {
+            background-color: black;
+            color: white;
+            height: 16rem;
+            width: 16rem;
+            padding: 1rem;
+            margin: 2rem;
+            text-align: left;
+        }
+
+        .btn {
+            padding: 2rem;
+        }
+
+        button {
+            background-color: black;
+            color: white;
+            width: 100%;
+            display: inline-block;
+            height: 4rem;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        function fetchData() {
+            const getData = fetch("https://swapi.dev/api");
+            getData.then((value1) => {
+                // Note: Here we can get only one of these either we can get text or Json;
+                // return value1.text();
+                return value1.json();
+            }).then((value2) => {
+                console.log(value2);
+                let keys = Object.keys(value2);
+                let values = Object.values(value2);
+                keys.map((item, index) => {
+                    const str1 = `Key: ${item}`;
+                    const str2 = `Value: ${values[index]}`;
+                    let firstEle = document.querySelectorAll(".box-1")[0];
+                    let secondEle = document.querySelectorAll(".box-2")[0];
+                    const li1 = document.createElement("p");
+                    const li2 = document.createElement("p");
+                    li1.textContent = str1;
+                    li2.textContent = str2;
+                    firstEle.appendChild(li1);
+                    secondEle.appendChild(li2);
+                });
+
+            });
+        }
+    </script>
+    <div class="mainContain">
+        <div class="box-1"></div>
+        <div class="box-2"></div>
+    </div>
+    <div class="btn">
+        <button onclick="fetchData()">click me</button>
+    </div>
+</body>
+
+</html>

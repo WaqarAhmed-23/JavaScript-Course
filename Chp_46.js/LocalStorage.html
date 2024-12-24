@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS LocalStorage</title>
+    <style>
+         * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            width: 100%;
+        }
+
+        body {
+            background-color: #ffffff;
+        }
+
+        .mainContain {
+            padding: 2rem;
+            display: flex;
+            justify-self: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .box-1,
+        .box-2,
+        .box-3,
+        .box-4 {
+            margin: 1rem auto;
+            display: inline-block;
+        }
+
+        .box-1 button,
+        .box-2 button,
+        .box-3 button,
+        .box-4 button {
+            text-align: center;
+            font-family: Verdana;
+            background-color: rgba(3, 238, 255, 1);
+            border: inherit;
+            padding: 1rem;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        .box-1 button:hover,
+        .box-2 button:hover,
+        .box-3 button:hover,
+        .box-4 button:hover {
+            box-shadow: 1px 1px 12px rgba(0, 0, 25, 1);
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        // ******** Local Storage ********
+        /* Note: LocalStorage is a data storage type of web storage. This allows the JavaScript sites and apps to store and access the data without any expiration date. This means that the data will always be persisted and will not expire. So, data stored in the browser will be available even after closing the browser window;
+        */
+       // Set LocalStorage;
+       const setLocalStorage = () => {
+            //Note: Both key and value must be string;
+            let setKey = prompt("Enter a key for localStorage: ");
+            let setValue = prompt("Enter a value for localStorage: ");
+            localStorage.setItem(setKey, setValue);
+            // .getItem("key"): This wil return the value of a key;
+            console.log("localStorage.getItem of setKey: ", localStorage.getItem(setKey));
+        }
+        // Remove Item from LocalStorage;
+        const deleteLocalStorage = () => {
+            if (localStorage.Password === "1234") {
+                // It will remove the key from the localStorage object; 
+                localStorage.removeItem("Password");
+            }
+            if (localStorage.null === null) {
+                localStorage.removeItem(null);
+                alert("Null values also deleted successfully!");
+            }
+            console.log("LocalStorage after deleting the key: ", localStorage.getItem("Password"));
+        }
+        // Clear LocalStorage;
+        const clearLocalStorage = () => {
+            localStorage.clear();
+        }
+        const accessLocalStorageIndex = () => {
+            while (true) {
+                let num = prompt("Enter index number that you want to access: ");
+                console.log(`The key of index number ${num} is ${localStorage.key(num)}`);
+                if (localStorage.key(num) === null || localStorage.key(num) === undefined || localStorage.key(null) === null) {
+                    break;
+                }
+            }
+        }
+        //Note: Here we can use two JSON methods:
+        // 1st--> JSON.stringify(object): It converts object to JSON String;
+        // 2nd--> JSON.Parse(string): It converts string to object;
+        let myObj = JSON.stringify(localStorage);
+        console.log("Object in JOSN String format: ", myObj);
+        let myStr = JSON.parse(myObj);
+        console.log("String in JOSN Object format: ",myStr);
+
+    </script>
+    <div class="mainContain">
+        <div class="box-1">
+            <button onclick="setLocalStorage()">Set LocalStorage</button>
+        </div>
+        <div class="box-2">
+            <button onclick="deleteLocalStorage()">Delete LocalStorage</button>
+        </div>
+        <div class="box-3">
+            <button onclick="clearLocalStorage()">Clear LocalStorage</button>
+        </div>
+        <div class="box-4">
+            <button onclick="accessLocalStorageIndex()">Access LocalStorage Using Index</button>
+        </div>
+    </div>
+</body>
+
+</html>

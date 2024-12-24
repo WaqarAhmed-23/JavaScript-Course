@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Manipulation</title>
+    <style>
+        html,
+        body {
+            height: 100%;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        .mainContain {
+            background-color: seagreen;
+            padding: 2rem;
+            box-sizing: border-box;
+        }
+
+        .section>h1 {
+            background-color: gray;
+            border: 2px solid rgba(0, 0, 0, 1);
+            margin: 0.80rem;
+        }
+
+        .box {
+            background-color: #dadada;
+            border: 0.25rem solid #dadada;
+            padding: 1.5rem;
+            height: 100%;
+            display: flex;
+            box-sizing: border-box;
+            flex-wrap: wrap;
+        }
+
+        .box:hover {
+            box-shadow: 0.25rem 0.25rem 1rem rgba(0, 0, 0, 0.86);
+        }
+
+        .item {
+            background-color: dodgerblue;
+            height: 5rem;
+            width: 5rem;
+            text-align: center;
+            font-size: 3rem;
+            padding-top: 1%;
+            border: 0.25rem solid white;
+            margin: 0.50rem 3.28rem;
+            box-sizing: border-box;
+            align-items: center;
+        }
+
+        .section {
+            background-color: #dadada;
+            padding: 1rem;
+            margin: 2rem auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="mainContain">
+        <div class="section">
+            <h1>#1st: getElementbyId();</h1>
+            <div class="box box-1">
+                <div class="item item-1" id="item-1">1</div>
+                <div class="item item-2" id="item-2">2</div>
+                <div class="item item-3" id="item-3">3</div>
+                <div class="item item-4" id="item-4">4</div>
+                <div class="item item-5" id="item-5">5</div>
+                <div class="item item-6" id="item-6">6</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h1>#2nd: getElementsByClassName();</h1>
+            <div class="box box-2">
+                <div class="item classNameS item-1">1</div>
+                <div class="item classNameS item-2">2</div>
+                <div class="item classNameS item-3">3</div>
+                <div class="item classNameS item-4">4</div>
+                <div class="item classNameS item-5">5</div>
+                <div class="item classNameS item-6">6</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h1>#3rd: getElementsByName()</h1>
+            <div class="box box-3">
+                <div class="item item-1" name="getName">1</div>
+                <div class="item item-2" name="getName">2</div>
+                <div class="item item-3" name="getName">3</div>
+                <div class="item item-4" name="getName">4</div>
+                <div class="item item-5" name="getName">5</div>
+                <div class="item item-6" name="getName">6</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h1>#4th: getElementsByTagName();</h1>
+            <div class="box box-4">
+                <p>This paragraph accessed by TagName</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h1>#5th: querySelectorAll();</h1>
+            <div class="box box-5">
+                <div class="item selectAll item-1">1</div>
+                <div class="item selectAll item-2">2</div>
+                <div class="item selectAll item-3">3</div>
+                <div class="item selectAll item-4">4</div>
+                <div class="item selectAll item-5">5</div>
+                <div class="item selectAll item-6">6</div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // ******** DOM Manipulation/Searching the DOM ******** 
+
+        // 1st--> document.getElementById():
+        document.getElementById("item-2").style.backgroundColor = "orange";
+
+        // 2nd--> document.getElementsByClassName():
+        document.getElementsByClassName("classNameS")[2].style.color = "red";
+
+        // 3rd--> document.getElementsByName():
+        document.getElementsByName("getName")[2].style.border = "0.50rem solid red";
+
+        // 4th--> document.getElementsByTagName():
+        document.getElementsByTagName("p")[0].style.fontSize = "2rem";
+
+        // 5th--> document.querySelectorAll():
+        document.querySelectorAll(".selectAll")[3].style.backgroundColor = "red";
+    </script>
+</body>
+
+</html>

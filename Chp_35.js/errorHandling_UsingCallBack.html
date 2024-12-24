@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error Handling Using CallBack</title>
+</head>
+
+<body>
+    <script>
+        // ******** Error Handling Using CallBack Function ********
+        // CallBack based style of Asynchronous programming:
+        const url = "https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js";
+        const anotherUrl = "www.anotherUrl.com";
+        const loadScript = (src, CallBack) => {
+            let script = document.createElement("script");
+            script.src = src;
+            script.onload = () => {
+                alert("Script loaded successfully!");
+                CallBack(null);
+            }
+            script.onerror = () => {
+                console.error("An Error occur!");
+                CallBack(new Error("Src got some error :("));
+            }
+            document.body.appendChild(script);
+            console.log("The script we have added is: ", typeof (script), script);
+        }
+        const call_1 = (error) => {
+            console.log("CallBack 1 is running!");
+            if (error) {
+                console.log(error);
+                return error;
+            }
+            else if (error === false) {
+                return null
+            }
+        }
+        loadScript(url, call_1);
+        loadScript(anotherUrl, call_1);
+    </script>
+</body>
+
+</html>

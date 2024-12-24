@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parents & Siblings of an Element</title>
+
+</head>
+
+<body><!-- They both are Sibling of each Other -->
+    <div class="mainContain">
+        <div class="box-1">
+            First Child
+        </div>
+        <div class="box-2">
+            Second Child
+        </div>
+    </div>
+    <script>
+        // ******** Parents & Siblings of an Element ********
+
+        // Note: Let's know abt the "$0" when we select any element  in console the "$0" will return that element, "$1" will return the before selected element and "$2" so on....;
+        // console.log("Hey you just select this element: ", $0);   
+
+        // ******** Parents & Siblings of an Element ********
+        // <div class="mainContain">
+        //     <!-- They both are Sibling of each Other -->
+        //     <div class="box-1">
+        //         First Child            
+        //     </div>
+        //     <div class="box-2">
+        //         Second Child
+        //     </div>
+        // </div>
+
+        // ******** Accessing Parents elements, nodes & siblings ********
+        // 1st--> parentNode;
+        const getParentNode = document.body.firstChild.parentNode;
+        console.log("Here we get parentNode: ", getParentNode);
+
+        // 2nd--> parentElement;
+        const getParentElement = document.body.parentElement;
+        console.log("Here we get ParentElement: ", getParentElement);
+
+        // 3rd--> nextSibling;
+        const getNextSibling = document.body.firstChild.nextSibling;
+        console.log("Here we get NextSibling: ", getNextSibling);
+
+        // 4th--> previousSibling;
+        const getPreviousSibling = document.body.firstChild.previousSibling;
+        console.log("Here we get PreviousSibling: ", getPreviousSibling);
+
+        console.log("******** Get Element Only In FirsChild Instead Of Node ********");
+        const a = document.body;
+        console.log("Node:", a.firstChild);
+        console.log("Element: ", a.firstElementChild);
+    </script>
+</body>
+
+</html>

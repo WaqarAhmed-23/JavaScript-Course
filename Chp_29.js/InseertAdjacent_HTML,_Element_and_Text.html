@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adjacent Html Ele Text</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+            background-color: #f5f5f8;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="mainContain">
+        <div id="box-1">
+            This is main division
+        </div>
+        <div class="nodeElement">
+            This is node element
+        </div>
+    </div>
+    <script>
+        // ******** Insert Adjacent Html, Ele & Text ********
+        let getEle = document.getElementById("box-1");
+        // AdjacentHTML:
+        getEle.insertAdjacentHTML("afterbegin", `<div class="afterBegin">This division inserted afterBegin</div>`);
+        getEle.insertAdjacentHTML("afterend", `<div class="afterEnd">This division inserted afterend</div>`);
+        getEle.insertAdjacentHTML("beforebegin", `<div class="beforeBegin">This division inserted beforebegin</div>`);
+        getEle.insertAdjacentHTML("beforeend", `<div class="bforeEnd">This division inserted beforeend</div>`);
+        console.log(getEle);
+
+        // Remove node:
+        let removeNodeElement = document.getElementsByClassName("nodeElement")[0];
+        removeNodeElement.remove(); 
+    </script>
+</body>
+
+</html>

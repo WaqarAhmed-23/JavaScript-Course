@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Methods in JS</title>
+    <script>
+        function func_0() {
+            document.getElementById("p-change").innerHTML = "Function has been called!";
+            document.getElementById("p-change").style.color = "blue";
+            document.getElementById("p-change").style.fontSize = "35px";
+        }
+        function func_1() {
+            var a = 2;
+            var b = 10;
+            c = a + b;
+            document.write("The sum of two numbers is: " + c);
+        }
+        function func_2() {
+            // Here we can skip the window keyword;
+            window.alert("Hey you just press the button!");
+        }
+        function func_3() {
+            console.log("Hello world!");
+        }
+        function func_4() {
+            window.print();
+        }
+        function getOption_func_5() {
+            var a = document.querySelector('#Companies');
+            var b = a.value;
+            document.writeln("Hey you choose: " + a.value);
+        }
+
+        function func_6() {
+            document.getElementById("demo-1").innerHTML = "Hello World!";
+            document.getElementById("demo-2").innerHTML = "<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eaque, repudiandae consectetur ex dolor debitis corporis amet nostrum saepe, quas maiores magnam dicta quos.</p>";
+            document.getElementById("demo-3").innerText = "<div> Hello world! </div>";
+        }
+
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: yellow;
+        }
+
+        .h-1 {
+            text-align: center;
+            background: black;
+            color: whitesmoke;
+            border: 2px solid gray;
+            margin: 12px;
+        }
+
+        p {
+            font-size: 20px;
+        }
+
+        .h-2 {
+            text-align: center;
+            background: black;
+            color: whitesmoke;
+            margin-right: 40%;
+            margin-left: 40%;
+            border: 2px solid gray;
+            margin-top: 3px;
+        }
+
+        .btn {
+            height: 30px;
+            border: 2px groove gray;
+            background: black;
+            color: whitesmoke;
+            border-radius: 3px;
+            font-size: 16px;
+            margin: 6px;
+            padding: 3px;
+        }
+
+        .btn:hover {
+            opacity: 0.89;
+        }
+    </style>
+</head>
+
+<body>
+    <h1 class="h-1">JS Methods</h1>
+    <p id="p-change">Fucntion calling...</p>
+    <button onclick="func_0()" class="btn">Click me for func call</button>
+    <hr>
+
+    <h2 class="h-2"><b><u>JS dipslay Possibilities</u></b></h2>
+    <button onclick="func_1()" class="btn">1st--> Click me for write sum of two</button>
+    <button onclick="func_2()" class="btn">2nd--> Click me for alert</button><br>
+    <button onclick="func_3()" class="btn">3rd--> Click me for Console</button>
+    <button onclick="func_4()" class="btn">4th--> Click me for PrintScr</button>
+    <hr>
+    <h2 class="h-2"><b><u>Onchange attribute</u></b></h2>
+    <Select name="IT-companies" id="Companies" onchange="getOption_func_5();" class="btn">
+        <option value="select" selected>Select Company</option>
+        <option value="Infosys">Infosys</option>
+        <option value="TCS">TCS</option>
+        <option value="Tech-Mahindra">Tech-Mahindra</option>
+        <option value="Indiatech">Indiatech</option>
+    </Select>
+    <br><br>
+    <hr>
+
+    <div>
+        <p id="demo-1"></p>
+    </div>
+    <div id="demo-2"></div>
+    <div>
+        <p id="demo-3"></p>
+    </div>
+    <button onclick="func_6()" class="btn">Click me for Dynamic changes in page</button>
+
+</body>
+
+</html>

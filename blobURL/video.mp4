@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script src="/cdn-cgi/apps/head/vKhIkUHKN7u-q7snczucvADYGE4.js"></script><link rel="icon" href="https://i.ibb.co/DgbGt84/play.png" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="title"
+      content="Sharedisk - Upload Video, Monetize Video Earn Money"
+    />
+    <meta
+      name="description"
+      content="Share And Save Videos Anywhere in The World Free, Fast & Easy. Upload videos with unlimited free storage with instant video monetization."
+    />
+    <meta
+      name="keywords"
+      content="upload video earn money, upload video online free, upload video, monetize video, video monetization platform, monetize youtube videos, monetize video earn money, free video storage"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="language" content="English" />
+    <meta name="author" content="sharedisk" />
+    <meta property="og:image" content="https://i.ibb.co/DgbGt84/play.png" />
+    <meta
+      name="google-site-verification"
+      content="OHLu30D1tLwTurGDU_TeOFvL6H6fAUU6R6lvMuaa00c"
+    />
+    <link rel="apple-touch-icon" href="https://i.ibb.co/DgbGt84/play.png" />
+    <title>Sharedisk - Upload Video, Monetize Video Earn Money</title>
+    <!-- <script defer="defer" src="/static/js/main.82b1ac2e.js"></script> -->
+    <!-- <link href="/static/css/main.4d9fe31c.css" rel="stylesheet" /> -->
+    <script defer="defer" src="/static/js/main.0c4be3e8.js" type="5ad9fbc45b08000d03553b36-text/javascript"></script>
+    <link href="/static/css/main.4d9fe31c.css" rel="stylesheet" />
+    <meta name="admverifysite" content="0a8af8f07ee4900aaba6636d8d812ea8" />
+    <meta name="a.validate.02" content="jEdpnlXmGJYOzU4IL19BzeKvcFBCsYxlG-YX" />
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+    <div id="fb-root"></div>
+    <div id="fb-customer-chat" class="fb-customerchat"></div>
+    <script type="5ad9fbc45b08000d03553b36-text/javascript">
+      var chatbox = document.getElementById("fb-customer-chat");
+      chatbox.setAttribute("page_id", "100831756206070"),
+        chatbox.setAttribute("attribution", "biz_inbox");
+    </script>
+    <script type="5ad9fbc45b08000d03553b36-text/javascript">
+      (window.fbAsyncInit = function () {
+        FB.init({ xfbml: !0, version: "v15.0" });
+      }),
+        (function (e, t, n) {
+          var c,
+            o = e.getElementsByTagName(t)[0];
+          e.getElementById(n) ||
+            (((c = e.createElement(t)).id = n),
+            (c.src =
+              "https://connect.facebook.net/en_US/sdk/xfbml.customerchat.js"),
+            o.parentNode.insertBefore(c, o));
+        })(document, "script", "facebook-jssdk");
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-246553814-1" type="5ad9fbc45b08000d03553b36-text/javascript"></script>
+    <script type="5ad9fbc45b08000d03553b36-text/javascript">
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      (window.dataLayer = window.dataLayer || []),
+        gtag("js", new Date()),
+        gtag("config", "UA-246553814-1");
+    </script>
+    <script data-cfasync="false" type="text/javascript" data-adel="atag" src="//achcdn.com/script/atg.js" czid="vbwy2ywm0"></script>
+  <script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="5ad9fbc45b08000d03553b36-|49" defer></script><script type="text/javascript">fetch(window.location.href,{method:"GET",headers:{"ts-request-embed-key":"0416b533-b316-47a0-ada7-71be259e3ec6:3861213e2b6b98646cf33f92345d4d80b1b5905d6c05711c94c2f7956a983b7d"}});</script><script>(function(){var js = "window['__CF$cv$params']={r:'7f290033296b8609',t:'MTY5MTM0Mjk1My40OTQwMDA='};_cpo=document.createElement('script');_cpo.nonce='',_cpo.src='/cdn-cgi/challenge-platform/scripts/invisible.js',document.getElementsByTagName('head')[0].appendChild(_cpo);";var _0xh = document.createElement('iframe');_0xh.height = 1;_0xh.width = 1;_0xh.style.position = 'absolute';_0xh.style.top = 0;_0xh.style.left = 0;_0xh.style.border = 'none';_0xh.style.visibility = 'hidden';document.body.appendChild(_0xh);function handler() {var _0xi = _0xh.contentDocument || _0xh.contentWindow.document;if (_0xi) {var _0xj = _0xi.createElement('script');_0xj.innerHTML = js;_0xi.getElementsByTagName('head')[0].appendChild(_0xj);}}if (document.readyState !== 'loading') {handler();} else if (window.addEventListener) {document.addEventListener('DOMContentLoaded', handler);} else {var prev = document.onreadystatechange || function () {};document.onreadystatechange = function (e) {prev(e);if (document.readyState !== 'loading') {document.onreadystatechange = prev;handler();}};}})();</script></body>
+</html>

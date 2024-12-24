@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Console methods</title>
+    <style>
+        html {
+            width: 100%;
+            height: 100%;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            background-color: #515151;
+            color: black;
+            margin: 0rem auto;
+            text-align: center;
+        }
+    </style>
+    <script>
+        // ******** Console Methods ********
+
+        //  1st --> console.log();
+        // 2nd --> console.assert();
+        // 3rd --> console.table();
+        // 4th --> console.warn();
+        // 5th --> console.error();
+        // 6th --> console.info(); 
+
+        console.log(console);
+        console.assert(true);
+        let myObj = {
+            k1: "value1",
+            k2: "value2",
+            k3: "value3",
+            k4: "value4",
+            k5: "value5",
+            k6: "value6"
+        };
+        console.table(myObj);
+        console.warn("Hey this is waring!");
+        console.error("Something went wrong this is an error!");
+        console.info("Have a good day :)");
+        console.assert(true !== false);
+        console.assert(true === false, "This is assertion!");
+        console.time("forLop");
+        for (let i = 0; i < 4; i++) {
+            console.log(i);
+        }
+        console.timeEnd("forLop");
+
+    </script>
+</head>
+
+<body>
+    <div class="container">
+        <h1>
+            Console Methods
+        </h1>
+    </div>
+</body>
+
+</html>

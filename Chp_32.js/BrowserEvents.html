@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browser Events</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+            background-color: #f5f5f8;
+        }
+
+        .mainContain {
+            background-color: whitesmoke;
+            height: 50%;
+            padding: 2rem;
+        }
+
+        .class-btn {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 1rem;
+            border-radius: 4px solid rgba(0, 0, 0, 1);
+        }
+
+        .class-btn button {
+            background-color: rgba(0, 0, 0, 1);
+            color: #ffffff;
+            border: 2px solid rgba(0, 0, 0, 1);
+            height: 4rem;
+            width: 100%;
+            transition: 0.2s;
+            font-size: 1.6rem;
+        }
+
+        .class-btn :hover {
+            background-color: #FFD700;
+            color: rgba(0, 0, 0, 1);
+            border: 2px solid #FFD700;
+            box-shadow: 0.25rem 0.25rem 1rem rgba(0, 0, 0, 1);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="mainContain">
+        <div class="on-mouse-enter-btn class-btn">
+            <button type="button" name="onMouseEnter" id="onMouseEnter" onmouseenter="onMouseEnter()">OnMouseEnter
+                Event</button>
+        </div>
+
+        <div class="on-click-btn class-btn">
+            <button type="button" name="onClick" id="onClick" onclick="onclickEvent()">OnClick Event</button>
+        </div>
+
+        <!-- Events Handling -->
+        <div class="handle-events-btn1 class-btn">
+            <button type="button" name="onMouseEnter" id="handleEvents" onclick="allEvents()">Event Handling
+                button</button>
+        </div>
+
+        <div class="handle-events-btn2 class-btn">
+            <button type="button" name="changeWindowLocation" id="changeWindowLocation" onclick="changeWindow()">Change
+                Window Event </button>
+        </div>
+
+        <div class="fetch-data-btn class-btn">
+            <button type="button" name="fetchData" id="fetchData" onclick="fetchData()">Fetch Data Event </button>
+        </div>
+    </div>
+    <script>
+        // ******** Browser Events  ********
+        const onclickEvent = () => {
+            alert("OnClick Event Occurred!");
+        }
+        const onMouseEnter = () => {
+            console.log("OnMouseEnter Event Occurred!");
+        }
+
+        // Another way to do this thing:
+        // let getElement = document.getElementById("onClick");
+        // getElement.onclick = () =>{
+        //     alert("OnClick Event Occurred!");
+        // }
+
+        // ******** Handling Browser Events *******
+        const allEvents = () => {
+            const func_1 = (event1) => {
+                alert("function 1 is running!");
+                console.log('Event 1 object: ', event1);
+                console.log("Event 1 target button:", event1.target);
+                console.log("Event type: ", event1.type);
+                console.log("Event 1 current target: ", event1.currentTarget);
+                console.log("Event 1 client x: ", event1.clientX);
+                console.log("Event 1 client y: ", event1.clientY);
+            }
+
+            const func_2 = (event2) => {
+                alert("function 2 is running!");
+                console.log('Event 2 object: ', event2);
+                console.log("Event 2 target button:", event2.target);
+                console.log("Event type: ", event2.type);
+                console.log("Event 2 current target: ", event2.currentTarget);
+                console.log("Event 2 client x: ", event2.clientX);
+                console.log("Event 2 client y: ", event2.clientY);
+            }
+
+            let getUserInput = prompt("Which function you want to remove?");
+            if (getUserInput === "1") {
+                handleEvents.removeEventListener("click", func_1);
+                handleEvents.addEventListener("click", func_2);
+            }
+            else if (getUserInput === "2") {
+                handleEvents.removeEventListener("click", func_2);
+                handleEvents.addEventListener("click", func_1);
+            }
+            else {
+                alert("Invalid input please try again!");
+            }
+        }
+
+        const changeWindow = () => {
+            const getWindowData = () => {
+                window.location = "https://www.youtube.com/";
+                window.focus();
+            }
+            let getElement = document.getElementById("changeWindowLocation");
+            getElement.addEventListener('click', getWindowData);
+        }
+
+        const fetchData = async (url) => {
+            let data = await fetch(url);
+            let getJson = await data.json();
+            return getJson;
+        }
+
+        setTimeout(async () => {
+            let url = "https://jsonplaceholder.typicode.com/todos/1";
+            console.log(await fetchData(url));
+        }, 2000);
+
+        // Note: See toggle(token) & toggle(token, force) also
+    </script>
+</body>
+
+</html>

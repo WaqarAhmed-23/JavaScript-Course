@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fetch API POST</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            width: 100%;
+        }
+
+        body {
+            background-color: white;
+        }
+
+        .top-header {
+            background-color: rgba(0, 0, 0, 1);
+            height: 6rem;
+            width: 100%;
+            position: fixed;
+            top: 0;
+        }
+
+        .navbar {
+            display: flex;
+            padding: 2rem;
+        }
+
+        .logo span {
+            color: white;
+            font-size: 1.6rem;
+            font-family: 'Courier New';
+            font-weight: bold;
+        }
+
+        .navbar-ul {
+            display: flex;
+        }
+
+        .navbar-ul li {
+            list-style: none;
+            margin: 0.3rem 1rem;
+        }
+
+        .navbar-ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+
+        .mainContain {
+            overflow: auto;
+        }
+
+        .main-func-btn {
+            padding: 2rem;
+        }
+
+        .main-func-btn button {
+            background-color: #0073c7;
+            height: 2rem;
+            border: 0.2rem solid #0073c7;
+            color: white;
+            font-size: 1rem;
+            width: 100%;
+            margin: 1rem 0rem;
+            font-weight: 600;
+            font-family: sans-serif;
+            transition: 0.2s;
+        }
+
+        .main-func-btn button:hover {
+            box-shadow: 0px 12px 20px rgba(0, 0, 0, 1);
+            color: rgba(0, 0, 0, 1);
+        }
+
+        .main-func-btn h1 {
+            background-color: rgba(0, 0, 0, 1);
+            color: white;
+            padding: 0.75rem;
+            font-size: 1.6rem;
+        }
+
+        .data-container {
+            height: 100%;
+            background-color: bisque;
+            overflow: auto;
+            scroll-behavior: smooth;
+        }
+
+        .data-ul li {
+            list-style: none;
+            text-decoration: none;
+            padding: 0.60rem;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: sans-serif;
+        }
+
+        .data-ul li:nth-child(even) {
+            background-color: #dadada;
+        }
+
+        .data-ul li:nth-child(odd) {
+            background-color: white;
+        }
+
+        .data-ul div {
+            color: red;
+            display: inline-block;
+            font-size: 2.6rem;
+            margin: 6rem 3rem;
+            text-align: center;
+        }
+
+        footer {
+            background-color: rgba(0, 0, 0, 1);
+            height: 6rem;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            font-size: 2rem;
+            display: block;
+            width: 100%;
+        }
+        @media (max-width:410px) {
+            .logo span {
+                font-size: 6.2vw;
+               
+            }
+            .navbar-ul li a {
+                font-size: 3vw;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        // ******** Fetch API POST Request ********
+        // Note: To make a post request we need a fetch options:
+        // 1st--> Method;
+        // 2nd--> Body;
+        const createTodo = async () => {
+            let options = {
+                method: "POST",
+                headers: {
+                    "Content-type": "application/json"
+                },
+                body: JSON.stringify({
+                    title: 'foo',
+                    body: 'bar',
+                    // Note: userId should be a number, not a string;
+                    userId: 101
+                })
+            };
+            let p = await fetch("https://jsonplaceholder.typicode.com/todos", options) // Use the correct URL for creating a new todo
+            let response = await p.json();
+            return response;
+        }
+        const anotherTodo = async (id) => {
+            let response = await fetch("https://jsonplaceholder.typicode.com/todos");
+            let responseData = await response.json();
+            return responseData;
+        }
+        const mainFunc = async () => {
+            let removeAlert = document.querySelector(".data-container .data-ul");
+            if (removeAlert.firstElementChild) {
+                // Remove the first child element
+                removeAlert.removeChild(removeAlert.firstElementChild);
+            }
+            let todo = await createTodo();
+            console.log("Data: ", todo);
+            console.log("Another todo: ", await anotherTodo(404));
+            let responseArray = await anotherTodo(2000);
+            // console.log(responseArray);
+            responseArray.forEach((items) => {
+                let dataKeys = Object.keys(items);
+                let dataValues = Object.values(items);
+                dataKeys.map((items, i) => {
+                    insertData = `The value of "${items}" is: ${dataValues[i]}`;
+                    const createdElement = document.createElement("li");
+                    createdElement.textContent = insertData;
+                    let appendElement = document.querySelectorAll(".data-container")[0].firstElementChild;
+                    appendElement.appendChild(createdElement);
+                });
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            let getEmptyElement = document.querySelector(".data-container .data-ul");
+            if (getEmptyElement.textContent === " ") {
+                let alertStr = "Sorry no data here :(";
+                let noDataAlert = document.createElement("div");
+                let alertElement = getEmptyElement.appendChild(noDataAlert);
+                alertElement.innerText = alertStr;
+            }
+        });
+
+    </script>
+    <div class="top-header">
+        <header>
+            <nav class="navbar">
+                <div class="logo">
+                    <span>LOGO</span>
+                </div>
+                <ul class="navbar-ul">
+                    <li class="navbar-li">
+                        <a href="javascript:void(0)">
+                            Home
+                        </a>
+                    </li>
+                    <li class="navbar-li">
+                        <a href="javascript:void(0)">
+                            Services
+                        </a>
+                    </li>
+                    <li class="navbar-li">
+                        <a href="javascript:void(0)">
+                            Investors
+                        </a>
+                    </li>
+                    <li class="navbar-li">
+                        <a href="javascript:void(0)">
+                            Insights
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+    </div>
+    <div class="mainContain">
+        <div class="main-func-btn">
+            <h1>
+                Click the following button to run the main function
+            </h1>
+            <button onclick="mainFunc()">
+                Click me
+            </button>
+            <div class="data-container">
+                <ul class="data-ul"> </ul>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <span>Footer</span>
+    </footer>
+</body>
+
+</html>

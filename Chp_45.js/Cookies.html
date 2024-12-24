@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Cookies</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            width: 100%;
+        }
+
+        body {
+            background-color: #ffffff;
+        }
+
+        .mainContain {
+            padding: 2rem;
+            display: flex;
+            justify-self: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .box-1,
+        .box-2,
+        .box-3,
+        .box-4 {
+            margin: 1rem auto;
+            display: inline-block;
+        }
+
+        .box-1 button,
+        .box-2 button,
+        .box-3 button,
+        .box-4 button {
+            text-align: center;
+            font-family: Verdana;
+            background-color: rgba(3, 238, 255, 1);
+            border: inherit;
+            padding: 1rem;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        .box-1 button:hover,
+        .box-2 button:hover,
+        .box-3 button:hover,
+        .box-4 button:hover {
+            box-shadow: 1px 1px 12px rgba(0, 0, 25, 1);
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        // ******** Cookies ********
+        // Note: Cookies are set by the web server using the set-cookie HTTP header 
+        /* Note: A cookie is an amount of information that exist between a server-side and a client-side. A web browser stores this information at the time of browsing. A cookie contains the information as a string generally in the form of a name-value pair separated by semi-colons. It maintains the state of a user and remembers the user's information among all the web pages.
+        => How it works?
+        => When a user sends a request to the server, then each of that request is treated as a new request sent by the different user.
+        => So, to recognize the old user, we need to add the cookie with the response from the server. browser at the client-side.
+        => Now, whenever a user sends a request to the server, the cookie is added with that request automatically. Due to the cookie the server recognizes the users.
+        */
+        document.addEventListener("DOMContentLoaded", () => {
+            console.warn("All the cookies: ", document.cookie); // To check all the cookies on the web page;
+            document.cookie = "name=Waqar"; // TO set the cookie on the page;
+        });
+
+        // Note: Here we have to write a proper syntax if we the syntax is wrong it may confuse;
+        // Set new cookies;
+        const setCookies = () => {
+            const getCookieKey = prompt("Enter a key for cookie: ");
+            const getCookieValue = prompt("Enter a value for cookie: ");
+            document.cookie = `${getCookieKey}=${getCookieValue}`;
+            alert("Your cookie set successfully!");
+            console.warn(document.cookie);
+        }
+        // Update existing cookie;
+        const updateCookieValue = () => {
+            const getCookieValue = prompt("Enter a value to update cookie k1: ");
+            document.cookie = `k1=${getCookieValue}`;
+            console.warn(document.cookie);
+        }
+        // Encode the cookie;
+        const encodeCookie = () => {
+            const getCookieValue = prompt("Enter a value to update cookie k1: ");
+            document.cookie = `k2=${encodeURIComponent(getCookieValue)}`;
+            console.warn(document.cookie);
+        }
+        // Decode the cookie;
+        const decodeCookie = () => {
+            console.warn("Decoded Cookie: ", decodeURIComponent(document.cookie));
+        }
+        // Cookies options;
+        // Note_1: The name = value pair, after encodeURIComponent should no exceed 4KB;
+        // Note_2: Total no of cookies per domain is limited to around 20, 21, 22, 23 it depends upon the browser; 
+        document.cookie = "expires= wed, 11 October 2023 5:42:15 GMT";
+    </script>
+    <div class="mainContain">
+        <div class="box-1">
+            <button onclick="setCookies()">Set Cookies</button>
+        </div>
+        <div class="box-2">
+            <button onclick="updateCookieValue()">Update Cookie value</button>
+        </div>
+        <div class="box-3">
+            <button onclick="encodeCookie()">Encode Cookie</button>
+        </div>
+        <div class="box-4">
+            <button onclick="decodeCookie()">Decode Cookie</button>
+        </div>
+        <a href="#">GOTO</a>
+    </div>
+</body>
+
+</html>

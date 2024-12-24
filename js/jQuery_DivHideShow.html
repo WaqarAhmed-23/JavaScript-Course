@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=">
+    <title>J-QueryDiv</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
+    <script>
+        // J query function calling:
+        $(document).ready(function () {
+            $("#btn1").click(function () {
+                $("#content2").hide();
+                alert("1");
+            });
+            $("#btn2").click(function () {
+                $("#content2").show();
+                alert("2");
+            });
+        });
+
+        $(document).ready(function () {
+            $("#hide").click(function () {
+                $("p").hide();
+            }); 
+            $("#show").click(function () {
+                $("p").show();
+            });
+        });
+    </script>
+</head>
+
+<body>
+    <div id ="content1">
+        <p>Hello this is paragraph</p>
+    </div>
+    <div id ="content2">
+        <p><span>Hello this is p with span</span></p>
+    </div>
+    <div class="btn">
+        <span>
+            <button id="btn1">Hide</button>
+        </span>
+        <span>
+            <button id="btn2">Show</button>
+        </span>
+    </div>
+</body>
+
+</html>
