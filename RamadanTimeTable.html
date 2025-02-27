@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mumbai Ramadan 2025 - Oroxonix Tech</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    <style>
+        :root {
+            --islamic-green: #228b22;
+            --golden-accent: #ffd700;
+        }
+
+        .header-design {
+            background: linear-gradient(135deg,
+                    var(--islamic-green) 0%,
+                    #1a6b1a 100%);
+            color: white;
+            padding: 2rem 1rem;
+            border-radius: 0 0 30px 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .countdown-card {
+            background: white;
+            border: 2px solid var(--golden-accent);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .dua-card {
+            border-left: 4px solid var(--islamic-green);
+            background: rgba(34, 134, 34, 0.05);
+        }
+
+        /* <!-- Footer CSS --> */
+        .footer-brand {
+            background: var(--islamic-green);
+            color: white;
+            padding: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .footer-brand {
+            background: #228b22;
+            /* Islamic Green */
+            color: white;
+            padding: 1rem 0;
+            font-size: 1rem;
+        }
+
+        .footer-brand a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .footer-brand a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .table-responsive {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+    <!-- Header Section -->
+    <header class="header-design">
+        <div class="container text-center">
+            <h1>Mumbai Ramadan 2025</h1>
+            <p class="lead">Accurate Sehri & Iftar Timings</p>
+            <div style="display: flex; justify-content: center; align-items: center; gap: 15px;">
+                <button class="btn btn-light" onclick="downloadWithBranding()">
+                    <i class="fas fa-download"></i> Download Timetable
+                </button>
+                <button class="btn btn-primary" onclick="sharePage()">
+                    <i class="fas fa-share-alt"></i> Share
+                </button>
+            </div>
+    </header>
+
+    <div class="container my-5">
+        <!-- Countdown Section -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-6">
+                <div class="countdown-card text-center">
+                    <h4 id="sehriTitle">Next Sehri In</h4>
+                    <div id="sehriCountdown" class="display-4 text-success"></div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="countdown-card text-center">
+                    <h4 id="iftarTitle">Next Iftar In</h4>
+                    <div id="iftarCountdown" class="display-4 text-danger"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dua Section -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-6">
+                <div class="dua-card p-4">
+                    <h4 class="text-success"><i class="fas fa-sun"></i> Sehri Dua</h4>
+                    <p class="lead arabic-text">
+                        وَبِصَوْمِ غَدٍ نَّوَيْتُ مِنْ شَهْرِ رَمَضَانَ
+                    </p>
+                    <p class="text-muted">
+                        "I intend to keep the fast tomorrow in Ramadan"
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="dua-card p-4">
+                    <h4 class="text-success"><i class="fas fa-moon"></i> Iftar Dua</h4>
+                    <p class="lead arabic-text">
+                        اللَّهُمَّ لَكَ صُمْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ
+                    </p>
+                    <p class="text-muted">
+                        "O Allah! For You I fasted and with Your provision I break"
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timetable -->
+        <div class="card shadow" id="mainTable">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-success">
+                            <tr>
+                                <th>Roza</th>
+                                <th>Date</th>
+                                <th>Day</th>
+                                <th>Sehri</th>
+                                <th>Iftar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- 30 Days Complete Data -->
+                            <tr>
+                                <td>1</td>
+                                <td>2 Mar</td>
+                                <td>Sun</td>
+                                <td>5:34 AM</td>
+                                <td>6:47 PM</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>3 Mar</td>
+                                <td>Mon</td>
+                                <td>5:33 AM</td>
+                                <td>6:48 PM</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>4 Mar</td>
+                                <td>Tue</td>
+                                <td>5:32 AM</td>
+                                <td>6:48 PM</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>5 Mar</td>
+                                <td>Wed</td>
+                                <td>5:31 AM</td>
+                                <td>6:48 PM</td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>6 Mar</td>
+                                <td>Thu</td>
+                                <td>5:31 AM</td>
+                                <td>6:49 PM</td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td>7 Mar</td>
+                                <td>Fri</td>
+                                <td>5:30 AM</td>
+                                <td>6:49 PM</td>
+                            </tr>
+                            <tr>
+                                <td>7</td>
+                                <td>8 Mar</td>
+                                <td>Sat</td>
+                                <td>5:29 AM</td>
+                                <td>6:49 PM</td>
+                            </tr>
+                            <tr>
+                                <td>8</td>
+                                <td>9 Mar</td>
+                                <td>Sun</td>
+                                <td>5:28 AM</td>
+                                <td>6:49 PM</td>
+                            </tr>
+                            <tr>
+                                <td>9</td>
+                                <td>10 Mar</td>
+                                <td>Mon</td>
+                                <td>5:28 AM</td>
+                                <td>6:50 PM</td>
+                            </tr>
+                            <tr>
+                                <td>10</td>
+                                <td>11 Mar</td>
+                                <td>Tue</td>
+                                <td>5:27 AM</td>
+                                <td>6:50 PM</td>
+                            </tr>
+                            <tr>
+                                <td>11</td>
+                                <td>12 Mar</td>
+                                <td>Wed</td>
+                                <td>5:26 AM</td>
+                                <td>6:50 PM</td>
+                            </tr>
+                            <tr>
+                                <td>12</td>
+                                <td>13 Mar</td>
+                                <td>Thu</td>
+                                <td>5:25 AM</td>
+                                <td>6:51 PM</td>
+                            </tr>
+                            <tr>
+                                <td>13</td>
+                                <td>14 Mar</td>
+                                <td>Fri</td>
+                                <td>5:25 AM</td>
+                                <td>6:51 PM</td>
+                            </tr>
+                            <tr>
+                                <td>14</td>
+                                <td>15 Mar</td>
+                                <td>Sat</td>
+                                <td>5:24 AM</td>
+                                <td>6:51 PM</td>
+                            </tr>
+                            <tr>
+                                <td>15</td>
+                                <td>16 Mar</td>
+                                <td>Sun</td>
+                                <td>5:23 AM</td>
+                                <td>6:51 PM</td>
+                            </tr>
+                            <tr>
+                                <td>16</td>
+                                <td>17 Mar</td>
+                                <td>Mon</td>
+                                <td>5:22 AM</td>
+                                <td>6:52 PM</td>
+                            </tr>
+                            <tr>
+                                <td>17</td>
+                                <td>18 Mar</td>
+                                <td>Tue</td>
+                                <td>5:21 AM</td>
+                                <td>6:52 PM</td>
+                            </tr>
+                            <tr>
+                                <td>18</td>
+                                <td>19 Mar</td>
+                                <td>Wed</td>
+                                <td>5:20 AM</td>
+                                <td>6:52 PM</td>
+                            </tr>
+                            <tr>
+                                <td>19</td>
+                                <td>20 Mar</td>
+                                <td>Thu</td>
+                                <td>5:20 AM</td>
+                                <td>6:52 PM</td>
+                            </tr>
+                            <tr>
+                                <td>20</td>
+                                <td>21 Mar</td>
+                                <td>Fri</td>
+                                <td>5:19 AM</td>
+                                <td>6:53 PM</td>
+                            </tr>
+                            <tr>
+                                <td>21</td>
+                                <td>22 Mar</td>
+                                <td>Sat</td>
+                                <td>5:18 AM</td>
+                                <td>6:53 PM</td>
+                            </tr>
+                            <tr>
+                                <td>22</td>
+                                <td>23 Mar</td>
+                                <td>Sun</td>
+                                <td>5:17 AM</td>
+                                <td>6:53 PM</td>
+                            </tr>
+                            <tr>
+                                <td>23</td>
+                                <td>24 Mar</td>
+                                <td>Mon</td>
+                                <td>5:16 AM</td>
+                                <td>6:53 PM</td>
+                            </tr>
+                            <tr>
+                                <td>24</td>
+                                <td>25 Mar</td>
+                                <td>Tue</td>
+                                <td>5:15 AM</td>
+                                <td>6:54 PM</td>
+                            </tr>
+                            <tr>
+                                <td>25</td>
+                                <td>26 Mar</td>
+                                <td>Wed</td>
+                                <td>5:14 AM</td>
+                                <td>6:54 PM</td>
+                            </tr>
+                            <tr>
+                                <td>26</td>
+                                <td>27 Mar</td>
+                                <td>Thu</td>
+                                <td>5:13 AM</td>
+                                <td>6:54 PM</td>
+                            </tr>
+                            <tr>
+                                <td>27</td>
+                                <td>28 Mar</td>
+                                <td>Fri</td>
+                                <td>5:12 AM</td>
+                                <td>6:54 PM</td>
+                            </tr>
+                            <tr>
+                                <td>28</td>
+                                <td>29 Mar</td>
+                                <td>Sat</td>
+                                <td>5:12 AM</td>
+                                <td>6:55 PM</td>
+                            </tr>
+                            <tr>
+                                <td>29</td>
+                                <td>30 Mar</td>
+                                <td>Sun</td>
+                                <td>5:11 AM</td>
+                                <td>6:55 PM</td>
+                            </tr>
+                            <tr>
+                                <td>30</td>
+                                <td>31 Mar</td>
+                                <td>Mon</td>
+                                <td>5:10 AM</td>
+                                <td>6:55 PM</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="footer-brand text-center">
+        <div class="container">
+            <p class="mb-0">
+                <a href="mailto:testing17741@gmail.com" class="text-white"><strong>Waqar Ahmed</strong></a>
+                | © 2025 All Rights Reserved
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        function sharePage() {
+            if (navigator.share) {
+                navigator
+                    .share({
+                        title: document.title,
+                        url: window.location.href,
+                    })
+                    .catch(console.error);
+            } else {
+                alert("Sharing not supported on this browser.");
+            }
+        }
+        document.addEventListener("DOMContentLoaded", function () {
+            const searchInput = document.createElement("input");
+            searchInput.type = "text";
+            searchInput.id = "searchTimetable";
+            searchInput.className = "form-control my-3";
+            searchInput.placeholder = "Search by date, day, Sehr or Iftar...";
+
+            const table = document.querySelector(".table-responsive");
+            table.parentNode.insertBefore(searchInput, table);
+
+            searchInput.addEventListener("input", function () {
+                const query = searchInput.value.toLowerCase().trim();
+                const rows = document.querySelectorAll("tbody tr");
+
+                rows.forEach((row) => {
+                    const columns = row.querySelectorAll("td");
+                    const roza = columns[0].textContent.toLowerCase();
+                    const date = columns[1].textContent.toLowerCase();
+                    const day = columns[2].textContent.toLowerCase();
+                    const sehr = columns[3].textContent.toLowerCase();
+                    const iftar = columns[4].textContent.toLowerCase();
+
+                    if (
+                        date.includes(query) ||
+                        day.includes(query) ||
+                        sehr.includes(query) ||
+                        iftar.includes(query)
+                    ) {
+                        row.style.display = "";
+                    } else {
+                        row.style.display = "none";
+                    }
+                });
+            });
+        });
+
+        // Countdown Logic
+        function updateCountdown() {
+            const now = new Date();
+            let nextSehri = null;
+            let nextIftar = null;
+
+            document.querySelectorAll("tbody tr").forEach((row) => {
+                const cells = row.cells;
+                const dateStr = cells[1].textContent;
+                const sehriTime = parseTime(dateStr, cells[3].textContent);
+                const iftarTime = parseTime(dateStr, cells[4].textContent);
+                const rozaNumber = cells[0].textContent;
+
+                // Check for next events
+                if (sehriTime > now && (!nextSehri || sehriTime < nextSehri.time)) {
+                    nextSehri = { time: sehriTime, roza: rozaNumber };
+                }
+                if (iftarTime > now && (!nextIftar || iftarTime < nextIftar.time)) {
+                    nextIftar = { time: iftarTime, roza: rozaNumber };
+                }
+            });
+
+            function updateDisplay(target, prefix) {
+                if (target) {
+                    const diff = target.time - now;
+                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor(
+                        (diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+                    );
+                    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                    document.getElementById(
+                        `${prefix}Countdown`
+                    ).textContent = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+                    document.getElementById(`${prefix}Title`).textContent = `Roza ${target.roza
+                        } ${prefix.charAt(0).toUpperCase() + prefix.slice(1)}`;
+                }
+            }
+
+            updateDisplay(nextSehri, "sehri");
+            updateDisplay(nextIftar, "iftar");
+        }
+
+        // Corrected Time Parser
+        function parseTime(dateStr, timeStr) {
+            const [day, monthName] = dateStr.split(" ");
+            const monthMap = {
+                January: "01",
+                February: "02",
+                March: "03",
+                April: "04",
+                May: "05",
+                June: "06",
+                July: "07",
+                August: "08",
+                September: "09",
+                October: "10",
+                November: "11",
+                December: "12",
+                // Add mappings for other month names if necessary (e.g., 'Ramazan': '03')
+            };
+            const month = monthMap[monthName] || "03"; // Default to March if not found
+            const [time, period] = timeStr.split(" ");
+            let [hours, minutes] = time.split(":").map(Number);
+
+            if (period === "PM" && hours !== 12) hours += 12;
+            if (period === "AM" && hours === 12) hours = 0;
+
+            const formattedDay = day.padStart(2, "0");
+            const formattedHours = hours.toString().padStart(2, "0");
+            const formattedMinutes = minutes.toString().padStart(2, "0");
+
+            return new Date(
+                `2025-${month}-${formattedDay}T${formattedHours}:${formattedMinutes}:00+05:30`
+            );
+        }
+
+        function downloadWithBranding() {
+            const searchInput = document.getElementById("searchTimetable");
+            if (searchInput) searchInput.style.display = "none"; // Hide search bar
+
+            html2canvas(document.querySelector("#mainTable"), {
+                onclone: (clonedDoc) => {
+                    const watermark = clonedDoc.createElement("div");
+                    watermark.style.position = "fixed";
+                    watermark.style.bottom = "10px";
+                    watermark.style.right = "10px";
+                    watermark.style.color = "#228B22";
+                    watermark.innerHTML = `
+                <div>🌙 Mumbai Ramadan 2025</div>
+            `;
+                    clonedDoc.body.appendChild(watermark);
+                },
+            }).then((canvas) => {
+                if (searchInput) searchInput.style.display = ""; // Show search bar again
+
+                const link = document.createElement("a");
+                link.download = "Ramadan-timetable.jpg";
+                link.href = canvas.toDataURL();
+                link.click();
+            });
+        }
+
+        // Update every second
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</body>
+
+</html>
